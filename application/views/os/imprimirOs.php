@@ -1,12 +1,22 @@
 <?php
     $totalServico  = 0;
     $totalProdutos = 0;
+    $CI = &get_instance();
+    $CI->load->helper('text');
+    $tituloPdf = url_title(
+        convert_accented_characters('pixelfix-' . ($result->idOs ?? '') . '-os-' . ($result->nomeCliente ?? '')),
+        '-',
+        true
+    );
+    if ($tituloPdf === '') {
+        $tituloPdf = 'pixelfix-os';
+    }
 ?>
 <!DOCTYPE html>
 <html lang="pt-br">
 
 <head>
-    <title><?= $this->config->item('app_name') ?> - <?= $result->idOs ?> - <?= $result->nomeCliente ?></title>
+    <title><?= htmlspecialchars($tituloPdf, ENT_QUOTES, 'UTF-8') ?></title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="stylesheet" href="<?= base_url() ?>assets/css/bootstrap5.3.2.min.css" />
     <link rel="stylesheet" href="<?= base_url() ?>assets/font-awesome/css/font-awesome.css" />
@@ -251,10 +261,6 @@
                     <span>ORDEM DE SERVIÇO <b>#<?= str_pad($result->idOs, 4, 0, STR_PAD_LEFT) ?></b></span>
                     <span>Data final: <b><?= $result->dataFinal ? date('d/m/Y', strtotime($result->dataFinal)) : '' ?></b></span>
                 </div>
-                <div class="assinaturas">
-                    <span>Assinatura do cliente</span>
-                    <span>Assinatura do técnico</span>
-                </div>
             </footer>
         </div>
 
@@ -497,10 +503,6 @@
                         <span>Data inicial: <b><?= date('d/m/Y', strtotime($result->dataInicial)) ?></b></span>
                         <span>ORDEM DE SERVIÇO <b>#<?= str_pad($result->idOs, 4, 0, STR_PAD_LEFT) ?></b></span>
                         <span>Data final: <b><?= $result->dataFinal ? date('d/m/Y', strtotime($result->dataFinal)) : '' ?></b></span>
-                    </div>
-                    <div class="assinaturas">
-                        <span>Assinatura do cliente</span>
-                        <span>Assinatura do técnico</span>
                     </div>
                 </footer>
             </div>

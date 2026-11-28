@@ -159,10 +159,12 @@
                             <table class="table table-bordered table-condensed">
                                 <tbody>
                                     <tr>
-                                        <td>Data<br><strong><?= $hoje ?></strong>
-                                            <hr style="margin: 0;">
+                                        <td style="width: 50%; vertical-align: bottom; text-align: center;">
+                                            <strong style="display: block; min-height: 48px; line-height: 48px; margin: 8px auto -2px;"><?= $hoje ?></strong>
+                                            <hr style="margin: 0; border: 0; border-top: 1px solid #333;">
+                                            <span style="display: block; margin-top: 2px;">Data</span>
                                         </td>
-                                        <td style="vertical-align: bottom; text-align: center;">
+                                        <td style="width: 50%; vertical-align: bottom; text-align: center;">
                                             <img src="<?php echo base_url('assets/img/assinatura-tecnico-garantia.png'); ?>"
                                                  alt="Assinatura do técnico"
                                                  style="display: block; max-height: 48px; max-width: 220px; height: auto; width: auto; margin: 8px auto -2px;">
